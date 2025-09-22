@@ -1,0 +1,35 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class ExpenseService {
+  final supabase = Supabase.instance.client;
+
+  Future<void> addExpense(String title, double amount) async {
+    final userId = supabase.auth.currentUser!.id;
+    await supabase.from('expenses').insert({
+      'title': title,
+      'amount': amount,
+      'user_id': userId,
+    });
+  }
+a
+  Future<List<Map<String, dynamic>>> fetchExpenses() async {
+    final userId = supabase.auth.currentUser!.id;
+    final data = await supabase.from('expenses').select().eq('user_id', userId);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  Future<void> updateExpense(int id, String title, double amount) async {
+    await supabase.from('expenses').update({'title': title, 'amount': amount}).eq('id', id);
+  }
+
+  Future<void> deleteExpense(int id) async {
+    await supabase.from('expenses').delete().eq('id', id);
+  }
+
+  Future<List<Map<String, dynamic>>> fetchLeaderboard() async {
+    final data = await supabase.from('expenses')
+        .select('user_id, amount')
+        .order('amount', ascending: false);
+    return List<Map<String, dynamic>>.from(data);
+  }
+}

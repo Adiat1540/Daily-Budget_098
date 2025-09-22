@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+import '../services/expense_service.dart';
+import 'thank_you_page.dart';
+
+class LeaderboardPage extends StatefulWidget {
+  const LeaderboardPage({super.key});
+
+  @override
+  State<LeaderboardPage> createState() => _LeaderboardPageState();
+}
+
+class _LeaderboardPageState extends State<LeaderboardPage> {
+  final expenseService = ExpenseService();
+  List<Map<String, dynamic>> leaderboard = [];
+
+  Future<void> loadLeaderboard() async {
+    final data = await expenseService.fetchLeaderboard();
+    setState(() {
+      leaderboard = data;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadLeaderboard();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/bg_leaderboard.jpg"),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: ListView.builder(
+          itemCount: leaderboard.length,
+          itemBuilder: (context, index) {
+            final user = leaderboard[index];
+            return ListTile(
+              title: Text("User: ${user['user_id']}"),
+              subtitle: Text("Amount: ${user['amount']}"),
+            );
+          },
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ThankYouPage()));
+        },
+        child: const Icon(Icons.arrow_forward),
+      ),
+    );
+  }
+}

@@ -1,0 +1,41 @@
+name: daily_budget
+description: A Flutter Daily Budget app with Supabase authentication and CRUD.
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Supabase integration
+  supabase_flutter: ^2.3.4
+
+  # Toast messages for error handling
+  fluttertoast: ^8.2.4
+
+  # State management (optional but useful)
+  provider: ^6.1.2
+
+  # UI & icons
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/bg.jpeg
+    - assets/bg_front.jpeg
+    - assets/aa1.jpeg
+    - assets/aa0.jpeg
+    - assets/aa2.jpeg
+    - assets/aaa3.jpeg
+    - assets/aaa4.jpeg
